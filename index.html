@@ -9,7 +9,7 @@
 <style>
 :root{color-scheme:light;--navy:#043B72;--deep:#02264d;--or:#F58220;--ortx:#b34f0b;--ink:#13202e;--sub:#56626e;--line:#dfe5eb;--soft:#f3f6f9;--c1:#043B72;--c2:#F58220;--c3:#0086B8;--r:12px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:88px}
+html{scroll-padding-top:88px}@media(max-width:720px){html{scroll-padding-top:124px}}
 html,body{margin:0}
 body{background:#fff;color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
@@ -231,11 +231,12 @@ dialog h2{font-size:23px;font-weight:800;margin-bottom:6px}
 .fg h3{grid-column:1/-1;font-size:17px;margin-top:12px;padding-top:18px;border-top:1px solid var(--line)}.fg h3:first-child{border:0;padding:0;margin:0}
 .fg label{font-size:14px;font-weight:600}.fg input,.fg textarea{margin-top:6px;font-weight:400;font-size:16px}
 .da{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+#showdemo{position:fixed;left:16px;bottom:16px;z-index:20;min-height:40px;padding:0 14px;font-size:14px;background:#0c1723;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#0c1723;color:#fff;padding:14px 22px;border-radius:12px;font-weight:600;z-index:30;max-width:calc(100% - 32px)}
 
 @media(max-width:1000px){.dt{grid-template-columns:minmax(0,1fr);gap:40px}.side{position:static;order:-1}.two{grid-template-columns:minmax(0,1fr)}.how{gap:24px}.how li{grid-template-columns:minmax(0,1fr);align-items:start}
 .ad{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.an{padding:14px 0 0}.an .logo{padding:0 18px 10px}.an nav{display:flex;overflow-x:auto;padding:0 10px}.an nav a{flex:none;margin:0;border-radius:8px 8px 0 0;gap:8px}.ml{grid-template-columns:minmax(0,1fr)}.pp{max-height:228px}}
-@media(max-width:720px){.w{width:calc(100% - 32px)}.top .w{gap:10px 14px;min-height:62px}.top nav{display:none}.top .cta{margin-left:auto}.logo{font-size:18px}
+@media(max-width:720px){.w{width:calc(100% - 32px)}.top .w{gap:10px 14px;min-height:62px}.top .w{flex-wrap:wrap;padding-top:10px;row-gap:4px}.top nav{order:3;width:100%;margin:0 -12px 6px}.top .cta{margin-left:auto}.logo{font-size:18px}
 .hero .w{grid-template-columns:minmax(0,1fr)}.hero .tx{padding:36px 0 0}.hero .ph1{width:236px;margin:20px auto 0}.hero::before{width:130vw;right:-15vw;top:38%}.card{gap:18px;align-items:start}.facts{gap:10px;margin:24px 0}.acts>*{flex:1 1 auto;padding-inline:18px}
 .how,.cards{grid-template-columns:minmax(0,1fr)}.how li{grid-template-columns:60px minmax(0,1fr);align-items:center}.how svg{width:60px;height:60px}.hd input{width:100%}
 .nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div{padding:14px 0 14px 16px}.nums div:nth-child(odd){padding-left:0;border-left:0}.nums div:nth-child(n+3){border-top:1px solid var(--line)}
@@ -327,6 +328,7 @@ dialog h2{font-size:23px;font-weight:800;margin-bottom:6px}
 <dialog id="d-cfg"><h2>테이블 배정 기준</h2><p class="sub sm">1조가 맨 앞입니다. 처음 연 테이블이 모두 기준 인원에 차면 다음 테이블을 엽니다.</p><div class="fg"><label for="c-seats">테이블당 인원<input id="c-seats" type="number" min="1" max="30"></label><label for="c-first">처음 여는 테이블 수<input id="c-first" type="number" min="1" max="50"></label><label for="c-step">한 번에 더 여는 수<input id="c-step" type="number" min="1" max="50"></label><label for="c-max">전체 테이블 수<input id="c-max" type="number" min="1" max="50"></label></div><p class="note" id="c-pre"></p><div class="da"><button class="line" data-close>닫기</button><button id="c-save">저장</button></div></dialog>
 
 <dialog id="d-paste" class="wide"><h2>명단 붙여넣기</h2><p class="sub sm">이름, 계열사, 직책, 전화번호 순서의 네 열을 엑셀에서 복사해 붙여넣으세요. 같은 전화번호는 새 내용으로 바뀝니다.</p><textarea id="p-text" aria-label="명단" style="margin-top:16px;min-height:200px" placeholder="홍길동	증권	상무	010-5550-1234"></textarea><p class="err" id="p-msg" role="status" style="color:var(--navy)"></p><div class="da" style="margin-top:0"><button class="line" data-close>닫기</button><button id="p-save">명단에 추가</button></div></dialog>
+<button id="showdemo" hidden>시연 메뉴 열기</button>
 <div id="toast" role="status" hidden></div>
 
 <script>
@@ -554,7 +556,8 @@ $('b-svlink').addEventListener('click',()=>copy(SURVEY_URL,$('svmsg'),'링크를
 $('demoday').addEventListener('change',()=>{const v=$('demoday').value;monthTouched=false;v?put('config','demo',{today:v}):remove('config','demo')});
 let rs;$('reseed').addEventListener('click',()=>{const b=$('reseed');if(!rs){b.textContent='한 번 더 누르면 초기화';rs=setTimeout(()=>{rs=0;b.textContent='처음 상태로'},3000);return}clearTimeout(rs);try{Object.keys(localStorage).filter(k=>k.startsWith('raon-sv-')).forEach(k=>localStorage.removeItem(k));localStorage.removeItem(LS)}catch(e){}location.hash='home';location.reload()});
 const dh=()=>document.documentElement.style.setProperty('--dh',$('demo').offsetHeight+'px');
-$('hidedemo').addEventListener('click',()=>{$('demo').hidden=true;dh();toast('새로고침하면 시연 메뉴가 다시 보입니다.');renderSurvey()});
+$('hidedemo').addEventListener('click',()=>{$('demo').hidden=true;$('showdemo').hidden=false;dh();renderSurvey()});
+$('showdemo').addEventListener('click',()=>{$('demo').hidden=false;$('showdemo').hidden=true;dh();scrollTo(0,0);renderSurvey()});
 function render(){todayStr=state.config.demo?.today||realToday;if(document.activeElement!==$('demoday'))$('demoday').value=state.config.demo?.today||'';
   if(!monthTouched){const n=nextEv()||pastEv()[0];if(n&&MONTHS.includes(n.m))month=n.m}
   renderSite();renderAdmin();renderKiosk();renderSurvey();const[v,s]=location.hash.slice(1).split('/');if(v==='talk')renderTalk(s)}
