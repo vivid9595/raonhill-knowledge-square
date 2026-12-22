@@ -33,11 +33,12 @@ textarea{min-height:110px;resize:vertical;display:block}
 
 /* 시연 메뉴 */
 #demo{background:#0c1723;color:#c3ced9;font-size:14px}
-#demo .in{display:flex;align-items:center;gap:4px;padding:0 20px;min-height:44px;overflow-x:auto;white-space:nowrap}
+#demo .in{display:flex;align-items:center;gap:4px 16px;padding:0 20px;min-height:52px;white-space:nowrap}#demo .lk{display:flex;align-items:center;overflow-x:auto;flex:1}
+#demo .mode{display:flex;background:#1d2b3a;border-radius:9px;padding:3px}#demo .mode button{background:none;color:#c3ced9;min-height:34px;padding:0 14px;font-weight:700}#demo .mode button[aria-pressed=true]{background:var(--or);color:#1c1005}
 #demo b{color:#fff;margin-right:10px;flex:none}
-#demo a{padding:10px 12px;text-decoration:none;flex:none}
+#demo a{padding:14px 12px;text-decoration:none;flex:none}
 #demo a:hover{color:#fff}#demo a[aria-current]{color:#fff;box-shadow:inset 0 -3px var(--or)}
-#demo .r{margin-left:auto;display:flex;align-items:center;gap:8px;padding-left:20px;flex:none}
+#demo .r{display:flex;align-items:center;gap:8px;flex:none}
 #demo input{width:140px;min-height:32px;padding:2px 8px;font-size:14px;background:#1d2b3a;border-color:#3a4a5b;color:#fff;color-scheme:dark;border-radius:6px}
 #demo button{min-height:32px;padding:0 10px;font-size:14px;background:#1d2b3a;color:#fff;border-radius:6px;font-weight:500}
 #demo label{display:flex;align-items:center;gap:8px}
@@ -179,6 +180,7 @@ legend,.lb{font-weight:700;font-size:18px;line-height:1.45;padding:0;margin-bott
 .an .logo{color:#fff;font-size:18px;padding:0 10px 26px}
 .an nav a{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;text-decoration:none;color:#c6d6e6;font-weight:600;margin-bottom:2px}
 .an nav a:hover{color:#fff}.an nav a[aria-current]{background:#fff;color:var(--navy)}
+.solo .ad{grid-template-columns:minmax(0,1fr)}.solo .an,.solo .mp{display:none!important}.solo .am{margin-inline:auto;max-width:1160px}
 .am{padding:32px clamp(18px,3.2vw,48px) 72px;max-width:1320px;width:100%}
 .ah{display:flex;flex-wrap:wrap;gap:16px 24px;justify-content:space-between;align-items:start;margin-bottom:30px}
 .ah h1{font-size:clamp(24px,2.6vw,32px);font-weight:800}
@@ -243,17 +245,17 @@ dialog h2{font-size:23px;font-weight:800;margin-bottom:6px}
 .op.c11{grid-template-columns:repeat(6,minmax(0,1fr))}.op small{font-size:12px}.tools>*{width:100%!important}.seg button{flex:1;padding:0 6px}
 .tl li{grid-template-columns:minmax(0,1fr);gap:0}
 .stack thead{display:none}.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:0}.stack td:empty{display:none}.stack td.ap::before{content:'신청 '}.stack td.a{grid-column:1/-1;text-align:left;padding-top:8px}
-.demoR{display:none!important}}
+#demo .in{flex-wrap:wrap;padding:8px 16px 0}#demo .r{order:-1;width:100%;flex-wrap:wrap}#demo .mode{order:-1;flex:1 1 230px}#demo .mode button{flex:1}#demo .lk{flex:1 1 100%}#demo label{flex:1}}
 @media(max-width:820px){.ks{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.kl{padding:22px 24px;gap:14px}.kl h1{font-size:28px}.kl .f,.kl .t{display:none}.kd{grid-template-columns:minmax(0,1fr);align-content:start}.kr{align-items:start}.fg{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div id="demo"><div class="in">
-  <b>시연 메뉴</b>
-  <a href="#home">학습자 홈</a><a href="#admin/mail">안내 메일</a><a href="#kiosk">현장 태블릿</a><a href="#survey">만족도 조사</a><a href="#admin">관리자</a>
+  <div class="lk"><b id="dt"></b><a href="#home" data-m="l">홈</a><a href="#mail" data-m="l">안내 메일 받기</a><a href="#kiosk" data-m="l">현장 출석 태블릿</a><a href="#survey" data-m="l">만족도 조사</a></div>
   <div class="r"><span id="kdemo" hidden>번호 자동 입력 <button data-n="1">신청자</button> <button data-n="0">미신청자</button></span>
-  <label class="demoR" for="demoday">기준일<input id="demoday" type="date" title="비우면 실제 오늘 날짜를 씁니다"></label><button id="reseed">처음 상태로</button><button id="hidedemo">숨기기</button></div>
+  <label for="demoday" data-m="a">기준일<input id="demoday" type="date" title="비우면 실제 오늘 날짜를 씁니다"></label><button id="reseed" data-m="a">처음 상태로</button><button id="hidedemo">숨기기</button>
+  <div class="mode" role="group" aria-label="시연 모드"><button data-mode="home">학습자 모드</button><button data-mode="admin">관리자 모드</button></div></div>
 </div></div>
 
 <!-- 학습자 -->
@@ -439,7 +441,7 @@ const rosterL=()=>Object.values(state.roster).sort(sortP);
 function renderAdmin(){
   const e=ev(month),l=appsOf(month),pre=l.filter(a=>!a.walkin),inn=l.filter(a=>a.checkedAt),walk=l.length-pre.length,pin=pre.filter(a=>a.checkedAt).length;
   const global=tab==='talks'||tab==='roster';$('mp').style.display=tab==='talks'?'none':'';
-  $('a-title').textContent=tab==='now'?e.topic:TT[tab];
+  const solo=$('v-admin').classList.contains('solo');$('a-title').textContent=solo?'임원이 받는 안내 메일':tab==='now'?e.topic:TT[tab];
   $('a-sub').textContent=tab==='talks'?'홈 화면과 안내 메일에 나가는 내용을 여기서 고칩니다.':tab==='roster'?`전체 ${rosterL().length}명. 안내 메일을 받고 출석할 수 있는 분들입니다.`:tab==='now'?`${spText(e)}. ${kd(e.date)} ${tm(e)}${e.date&&gap(e.date)>=0?`, ${dday(e)}`:''}`:`${mn(month)}월 강연, ${e.topic}`;
   if($('month').value!==month)$('month').value=month;
   $('kpis').innerHTML=nums([[pre.length,'명','사전 신청'],[inn.length,'명','출석'],[pre.length?Math.round(pin/pre.length*100):'-','%','신청자 출석률'],[walk,'명','현장 등록']]);
@@ -554,6 +556,7 @@ $('b-svlink').addEventListener('click',()=>copy(SURVEY_URL,$('svmsg'),'링크를
 
 // ---------- 시연 메뉴, 화면 전환 ----------
 $('demoday').addEventListener('change',()=>{const v=$('demoday').value;monthTouched=false;v?put('config','demo',{today:v}):remove('config','demo')});
+qa('#demo [data-mode]').forEach(x=>x.addEventListener('click',()=>{location.hash=x.dataset.mode}));
 let rs;$('reseed').addEventListener('click',()=>{const b=$('reseed');if(!rs){b.textContent='한 번 더 누르면 초기화';rs=setTimeout(()=>{rs=0;b.textContent='처음 상태로'},3000);return}clearTimeout(rs);try{Object.keys(localStorage).filter(k=>k.startsWith('raon-sv-')).forEach(k=>localStorage.removeItem(k));localStorage.removeItem(LS)}catch(e){}location.hash='home';location.reload()});
 const dh=()=>document.documentElement.style.setProperty('--dh',$('demo').offsetHeight+'px');
 $('hidedemo').addEventListener('click',()=>{$('demo').hidden=true;$('showdemo').hidden=false;dh();renderSurvey()});
@@ -562,13 +565,16 @@ function render(){todayStr=state.config.demo?.today||realToday;if(document.activ
   if(!monthTouched){const n=nextEv()||pastEv()[0];if(n&&MONTHS.includes(n.m))month=n.m}
   renderSite();renderAdmin();renderKiosk();renderSurvey();const[v,s]=location.hash.slice(1).split('/');if(v==='talk')renderTalk(s)}
 let prev='';
-function route(){qa('dialog[open]').forEach(d=>d.close());let[v,s]=location.hash.slice(1).split('/');if(v==='mail'){v='admin';s='mail'}if(!['home','talk','admin','kiosk','survey'].includes(v))v='home';
+function route(){qa('dialog[open]').forEach(d=>d.close());let[v,s]=location.hash.slice(1).split('/');const solo=v==='mail';if(solo){v='admin';s='mail'}$('v-admin').classList.toggle('solo',solo);if(!['home','talk','admin','kiosk','survey'].includes(v))v='home';
   if(v==='survey'&&s==='link')$('demo').hidden=true;
   const pg=v==='home'||v==='talk'?'site':v;for(const n of ['site','admin','kiosk','survey'])$('v-'+n).classList.toggle('on',n===pg);
   $('p-home').hidden=v!=='home';$('p-talk').hidden=v!=='talk';if(v==='talk')renderTalk(s);
   if(v==='admin'){tab=TT[s]?s:'now';qa('[data-a]').forEach(x=>x.hidden=x.dataset.a!==tab);qa('#anav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')===(tab==='now'?'#admin':'#admin/'+tab)));mres=null;renderAdmin()}
   if(v==='kiosk')kreset();else clearTimeout(timer);$('kdemo').hidden=v!=='kiosk';
-  const dl=v==='talk'?'#home':v==='admin'?(tab==='mail'?'#admin/mail':'#admin'):'#'+v;qa('#demo a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')===dl));
+  const adm=v==='admin'&&!solo,dl=v==='talk'?'#home':solo?'#mail':'#'+v;qa('#demo .lk a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')===dl));
+  qa('#demo [data-m]').forEach(x=>x.hidden=(x.dataset.m==='a')!==adm);if(db)$('reseed').hidden=true;$('dt').textContent=adm?'운영 담당자가 보는 화면입니다':'';$('dt').hidden=!adm;
+  qa('#demo [data-mode]').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.mode==='admin')===adm));
+  if(solo&&month!==(nextEv()?.m||month)){month=nextEv().m;renderAdmin()}
   if(v==='home'&&s&&$(s))$(s).scrollIntoView();else if(prev!==location.hash)scrollTo(0,0);prev=location.hash;dh();qa('#demo a[aria-current],#anav a[aria-current]').forEach(a=>{const p=a.parentElement;p.scrollLeft=a.offsetLeft-p.offsetLeft-90});renderSurvey()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route();if(!location.hash.includes('/'))scrollTo(0,0)}});
 $('k-art').innerHTML=ART;addEventListener('hashchange',route);addEventListener('resize',dh);
